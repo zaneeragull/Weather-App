@@ -1,0 +1,122 @@
+/* Root variables for consistent theming */
+:root {
+    --bg: #0c0f13;
+    --card: #12161c;
+    --text: #dfe7f1;
+    --muted: #99a3b3;
+    --accent: #6ed5ff;
+    --button-bg: #007bff;
+    --button-hover: #0056b3;
+}
+
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #1d2430, var(--bg));
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Weather app container */
+.weather-app {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* App title */
+.app-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+/* Input container */
+.input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.city-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--muted);
+    border-radius: 5px;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--bg);
+}
+.city-input::placeholder {
+    color: var(--muted);
+}
+.get-weather-btn {
+    padding: 10px 20px;
+    background: var(--button-bg);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.get-weather-btn:hover {
+    background: var(--button-hover);
+}
+
+/* Weather result container */
+.weather-result {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+.weather-result .city-info {
+    text-align: center;
+    margin-bottom: 15px;
+}
+.weather-result .city-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+.weather-result .weather-icon {
+    width: 80px;
+    height: 80px;
+}
+.weather-result .temperature-info,
+.weather-result .condition-info {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+.weather-result p {
+    margin: 5px 0;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .weather-app {
+        padding: 15px;
+    }
+    .app-title {
+        font-size: 1.5rem;
+    }
+    .city-input {
+        font-size: 0.9rem;
+    }
+    .get-weather-btn {
+        font-size: 0.9rem;
+    }
+}
